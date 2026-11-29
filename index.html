@@ -1,0 +1,3198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eshan Ghosh — Graphic Designer & Video Editor</title>
+  <meta name="description" content="Portfolio of Eshan Ghosh, a Graphic Designer and Video Editor with 2 years of experience crafting bold brand identities, high-retention edits, and motion graphics." />
+
+  <!-- Google Fonts: Space Grotesk (Headings) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE STYLES
+       ========================================================================== */
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #101018;
+      --bg-card: rgba(19, 19, 29, 0.78);
+      --bg-card-solid: #13131d;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(124, 58, 237, 0.45);
+
+      --accent-violet: #7c3aed;
+      --accent-violet-light: #a78bfa;
+      --accent-coral: #f97316;
+      --accent-coral-light: #fb923c;
+      --accent-green: #22c55e;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+
+      --shadow-card: 0 20px 45px rgba(0, 0, 0, 0.45);
+      --shadow-glow-violet: 0 0 35px rgba(124, 58, 237, 0.25);
+      --shadow-glow-coral: 0 0 35px rgba(249, 115, 22, 0.22);
+
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --nav-height: 76px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Background Glow Orbs */
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .bg-ambient::before,
+    .bg-ambient::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.22;
+    }
+
+    .bg-ambient::before {
+      width: 520px;
+      height: 520px;
+      background: var(--accent-violet);
+      top: -140px;
+      left: -120px;
+    }
+
+    .bg-ambient::after {
+      width: 480px;
+      height: 480px;
+      background: var(--accent-coral);
+      bottom: -160px;
+      right: -120px;
+      opacity: 0.16;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Container & Section Layout */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-violet-light);
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(124, 58, 237, 0.28);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #c4b5fd 0%, #7c3aed 48%, #f97316 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Glassmorphic Card Utility */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-smooth);
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+      min-height: 48px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-violet), #6d28d9 55%, var(--accent-coral));
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(124, 58, 237, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       2. STICKY GLASSMORPHIC NAVIGATION
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      z-index: 1000;
+      background: rgba(10, 10, 15, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .navbar.scrolled {
+      background: rgba(10, 10, 15, 0.9);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent-violet), var(--accent-coral));
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+      background: rgba(124, 58, 237, 0.16);
+    }
+
+    .nav-link.active {
+      color: #ddd6fe;
+    }
+
+    .nav-cta {
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      min-height: 40px;
+    }
+
+    /* Mobile Hamburger */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      width: 100%;
+      background: rgba(13, 13, 22, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 20px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .mobile-drawer .nav-link {
+      display: block;
+      padding: 12px 16px;
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      padding-top: calc(var(--nav-height) + 48px);
+      padding-bottom: 72px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      color: #86efac;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse-green 2s infinite;
+    }
+
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 5.6vw, 4.35rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.07;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Stylized Creative Studio Timeline Visual (Hero Right) */
+    .hero-visual {
+      position: relative;
+    }
+
+    .studio-window {
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(24, 24, 38, 0.92), rgba(14, 14, 22, 0.96));
+    }
+
+    .studio-window::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.45), transparent 45%, rgba(249, 115, 22, 0.4));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .studio-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .window-dots span:nth-child(1) { background: #ef4444; }
+    .window-dots span:nth-child(2) { background: #f59e0b; }
+    .window-dots span:nth-child(3) { background: #22c55e; }
+
+    .studio-file {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      letter-spacing: 0.04em;
+    }
+
+    .studio-viewport {
+      position: relative;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 25% 25%, rgba(124, 58, 237, 0.35), transparent 55%),
+                  radial-gradient(circle at 80% 75%, rgba(249, 115, 22, 0.28), transparent 55%),
+                  #0d0d16;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 24px;
+      margin-bottom: 18px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .viewport-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .viewport-top {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(249, 115, 22, 0.16);
+      color: var(--accent-coral-light);
+      border: 1px solid rgba(249, 115, 22, 0.32);
+    }
+
+    .timecode {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .viewport-center {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 18px 0;
+    }
+
+    .viewport-center .tag-line {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-violet-light);
+      margin-bottom: 6px;
+    }
+
+    .viewport-center h3 {
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .viewport-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Animated Video Timeline Tracks */
+    .timeline-panel {
+      position: relative;
+      background: rgba(9, 9, 14, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow: hidden;
+    }
+
+    .timeline-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent-coral);
+      box-shadow: 0 0 12px var(--accent-coral);
+      left: 12%;
+      animation: scrub 6.5s ease-in-out infinite alternate;
+      z-index: 3;
+    }
+
+    .timeline-playhead::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -5px;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid var(--accent-coral);
+    }
+
+    @keyframes scrub {
+      0% { left: 10%; }
+      100% { left: 88%; }
+    }
+
+    .track-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .track-label {
+      width: 34px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-family: var(--font-heading);
+    }
+
+    .track-clips {
+      flex: 1;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      gap: 5px;
+      padding: 3px;
+    }
+
+    .clip {
+      height: 100%;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .clip-violet {
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.85), rgba(139, 92, 246, 0.65));
+      color: #fff;
+    }
+
+    .clip-coral {
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.85), rgba(251, 146, 60, 0.65));
+      color: #fff;
+    }
+
+    .clip-teal {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.75), rgba(56, 189, 248, 0.55));
+      color: #fff;
+    }
+
+    .floating-chip {
+      position: absolute;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(19, 19, 29, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 4;
+      animation: floatY 5s ease-in-out infinite;
+    }
+
+    .floating-chip.top-right {
+      top: -16px;
+      right: -12px;
+    }
+
+    .floating-chip.bottom-left {
+      bottom: -18px;
+      left: -14px;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* ==========================================================================
+       4. ABOUT ME SECTION
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-badge-card {
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(24, 24, 38, 0.88), rgba(14, 14, 22, 0.95));
+    }
+
+    .about-avatar {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 20px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--accent-violet), var(--accent-coral));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-heading);
+      font-size: 2.75rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(124, 58, 237, 0.35);
+      position: relative;
+    }
+
+    .about-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 34px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+    }
+
+    .about-role-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(249, 115, 22, 0.14);
+      color: var(--accent-coral-light);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .about-mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .mini-metric {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px 10px;
+    }
+
+    .mini-metric strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      color: var(--text-primary);
+    }
+
+    .mini-metric span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .about-content h3 {
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      margin-bottom: 18px;
+    }
+
+    .about-content p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .info-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .info-tag span {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       5. MY SKILLS SECTION
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .skill-category-card {
+      padding: 32px;
+    }
+
+    .skill-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .skill-cat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .skill-cat-icon.violet {
+      background: rgba(124, 58, 237, 0.16);
+      color: var(--accent-violet-light);
+      border: 1px solid rgba(124, 58, 237, 0.35);
+    }
+
+    .skill-cat-icon.coral {
+      background: rgba(249, 115, 22, 0.16);
+      color: var(--accent-coral-light);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+
+    .skill-cat-header h3 {
+      font-size: 1.35rem;
+    }
+
+    .skill-cat-header p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .skill-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .skill-percent {
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+    }
+
+    .skill-track {
+      width: 100%;
+      height: 9px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-full);
+      transition: width 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .skill-fill.violet {
+      background: linear-gradient(90deg, var(--accent-violet), #a855f7);
+    }
+
+    .skill-fill.coral {
+      background: linear-gradient(90deg, var(--accent-coral), #fb923c);
+    }
+
+    /* ==========================================================================
+       6. MY WORK (PORTFOLIO + FILTER + LIGHTBOX)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 42px;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent-violet), var(--accent-coral));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.3);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-smooth), border-color var(--transition-fast), opacity 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #12121f;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .project-thumb svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-card:hover .project-thumb svg {
+      transform: scale(1.06);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 10, 15, 0.82), transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 14px;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .view-pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(19, 19, 29, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .project-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      margin-bottom: 12px;
+    }
+
+    .tag-design {
+      background: rgba(124, 58, 237, 0.16);
+      color: var(--accent-violet-light);
+    }
+
+    .tag-video {
+      background: rgba(249, 115, 22, 0.16);
+      color: var(--accent-coral-light);
+    }
+
+    .tag-motion {
+      background: rgba(14, 165, 233, 0.16);
+      color: #7dd3fc;
+    }
+
+    .project-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    /* Project Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 9, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card-solid);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+      transform: scale(0.95) translateY(16px);
+      transition: transform var(--transition-smooth);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(10, 10, 15, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+      transition: background var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      background: var(--accent-violet);
+    }
+
+    .modal-visual {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .modal-visual svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .modal-content {
+      padding: 28px;
+    }
+
+    .modal-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 20px 0;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .modal-meta-item span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .modal-meta-item strong {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .deliverables-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .deliverable-chip {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      font-size: 0.8rem;
+      color: #ddd6fe;
+    }
+
+    /* ==========================================================================
+       7. MY QUIRKS SECTION (BENTO GRID)
+       ========================================================================== */
+    .quirks-bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+
+    .quirk-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .quirk-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .quirk-card.span-7 { grid-column: span 7; }
+    .quirk-card.span-5 { grid-column: span 5; }
+
+    .quirk-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-coral-light);
+    }
+
+    .quirk-card:nth-child(odd) .quirk-icon {
+      color: var(--accent-violet-light);
+    }
+
+    .quirk-number {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .quirk-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .quirk-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* ==========================================================================
+       8. CLIENT REVIEWS SECTION (INTERACTIVE CAROUSEL)
+       ========================================================================== */
+    .reviews-wrapper {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .reviews-viewport {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+    }
+
+    .reviews-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .review-slide {
+      min-width: 100%;
+      padding: 6px;
+    }
+
+    .review-card {
+      padding: 38px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 5px;
+      color: #fbbf24;
+    }
+
+    .review-quote {
+      font-size: clamp(1.08rem, 2vw, 1.3rem);
+      line-height: 1.65;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-violet), var(--accent-coral));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .author-info span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .carousel-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all var(--transition-fast);
+    }
+
+    .carousel-btn:hover {
+      background: var(--accent-violet);
+      border-color: var(--accent-violet);
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .carousel-dot.active {
+      width: 28px;
+      background: linear-gradient(90deg, var(--accent-violet), var(--accent-coral));
+    }
+
+    /* ==========================================================================
+       9. FAQ SECTION (ACCORDION)
+       ========================================================================== */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .faq-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+      background: rgba(124, 58, 237, 0.25);
+      color: var(--accent-violet-light);
+    }
+
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .faq-panel-inner {
+      padding: 0 24px 22px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       10. CONTACT SECTION & FOOTER
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .contact-info-card {
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .contact-info-card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-info-card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .contact-method-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .method-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(124, 58, 237, 0.16);
+      color: var(--accent-violet-light);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .method-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .method-text strong {
+      font-size: 0.92rem;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-violet);
+      border-color: var(--accent-violet);
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .social-link:hover {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-violet), var(--accent-coral));
+      border-color: transparent;
+      transform: translateY(-2px);
+    }
+
+    .contact-form-card {
+      padding: 34px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-violet);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
+    }
+
+    .form-control option {
+      background: #13131d;
+      color: #f8fafc;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: #fb7185;
+      min-height: 16px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 0;
+      background: rgba(8, 8, 12, 0.85);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .back-to-top:hover {
+      background: var(--accent-violet);
+      border-color: var(--accent-violet);
+      transform: translateY(-2px);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(19, 19, 29, 0.96);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      max-width: calc(100vw - 48px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--accent-green);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: calc(var(--nav-height) + 32px);
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .quirk-card.span-7,
+      .quirk-card.span-5 {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 72px 0;
+      }
+
+      .portfolio-grid,
+      .form-grid,
+      .modal-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .quirk-card.span-7,
+      .quirk-card.span-5 {
+        grid-column: span 12;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .floating-chip {
+        display: none;
+      }
+
+      .review-card {
+        padding: 26px 22px;
+      }
+
+      .contact-info-card,
+      .contact-form-card,
+      .skill-category-card {
+        padding: 24px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Gradient Orbs -->
+  <div class="bg-ambient" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-logo" aria-label="Eshan Ghosh Home">
+        <span class="brand-mark">EG</span>
+        <span>Eshan Ghosh</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#work" class="nav-link">Work</a></li>
+          <li><a href="#quirks" class="nav-link">Quirks</a></li>
+          <li><a href="#reviews" class="nav-link">Reviews</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary nav-cta">Let's Talk</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#hero" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#work" class="nav-link">Work</a>
+    <a href="#quirks" class="nav-link">Quirks</a>
+    <a href="#reviews" class="nav-link">Reviews</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         1. HERO SECTION
+         ====================================================================== -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Available for Freelance &amp; Collabs
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Eshan Ghosh</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            <strong>Graphic Designer &amp; Video Editor</strong> with <strong>2 years of experience</strong> turning ideas into scroll-stopping brand identities, crisp motion graphics, and high-retention visual stories.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">
+              Explore My Work
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">2+</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">50+</span>
+              <span class="stat-label">Projects Delivered</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">30+</span>
+              <span class="stat-label">Happy Clients</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Creative Studio Timeline Graphic -->
+        <div class="hero-visual reveal">
+          <div class="floating-chip top-right">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Brand + Motion</span>
+          </div>
+
+          <div class="glass-card studio-window">
+            <div class="studio-topbar">
+              <div class="window-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="studio-file">ESHAN_SHOWREEL_2026.PRPROJ</div>
+            </div>
+
+            <div class="studio-viewport">
+              <div class="viewport-grid-bg"></div>
+              <div class="viewport-top">
+                <span class="rec-badge">● 4K 60FPS</span>
+                <span class="timecode">00:01:14:22</span>
+              </div>
+              <div class="viewport-center">
+                <div class="tag-line">Visual Storytelling</div>
+                <h3>Design. Cut. Animate.</h3>
+              </div>
+              <div class="viewport-bottom">
+                <span>Color Space: Rec.709</span>
+                <span>Keyframes: Eased</span>
+              </div>
+            </div>
+
+            <div class="timeline-panel" aria-hidden="true">
+              <div class="timeline-playhead"></div>
+              <div class="track-row">
+                <span class="track-label">V3</span>
+                <div class="track-clips">
+                  <div class="clip clip-coral" style="width: 34%; margin-left: 16%;">Title_Kinetic.ae</div>
+                  <div class="clip clip-coral" style="width: 28%; margin-left: 8%;">LowerThird_v2</div>
+                </div>
+              </div>
+              <div class="track-row">
+                <span class="track-label">V2</span>
+                <div class="track-clips">
+                  <div class="clip clip-violet" style="width: 44%;">Hero_Brand_Cut.mp4</div>
+                  <div class="clip clip-violet" style="width: 48%;">B-Roll_MatchCut.mov</div>
+                </div>
+              </div>
+              <div class="track-row">
+                <span class="track-label">A1</span>
+                <div class="track-clips">
+                  <div class="clip clip-teal" style="width: 96%;">SFX_Whoosh + BeatSync_Master.wav</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-chip bottom-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="10 8 16 12 10 16 10 8"></polygon>
+            </svg>
+            <span>Frame-Accurate Edits</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. ABOUT ME SECTION
+         ====================================================================== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">About Me</span>
+          <h2 class="section-title">Where Bold Design Meets <span class="gradient-text">Cinematic Rhythm</span></h2>
+          <p class="section-subtitle">Blending graphic precision with fast-paced storytelling to help creators and brands stand out.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-badge-card reveal">
+            <div class="about-avatar">EG</div>
+            <h3>Eshan Ghosh</h3>
+            <p class="about-role-pill">Graphic Designer &amp; Video Editor</p>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Crafting cohesive visuals—from static brand systems and thumbnails to dynamic motion reels and YouTube edits.
+            </p>
+            <div class="about-mini-metrics">
+              <div class="mini-metric">
+                <strong>2 Years</strong>
+                <span>Creative Industry</span>
+              </div>
+              <div class="mini-metric">
+                <strong>100%</strong>
+                <span>Detail Driven</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content reveal">
+            <h3>Turning raw concepts into unforgettable visuals.</h3>
+            <p>
+              I'm <strong>Eshan Ghosh</strong>, a multidisciplinary Graphic Designer and Video Editor with 2 years of hands-on experience helping startups, digital creators, and growing brands elevate their visual presence.
+            </p>
+            <p>
+              Whether I'm designing a memorable brand identity, building high-CTR thumbnails, or pacing a documentary-style edit with crisp sound design and motion graphics, my goal is always the same: capture attention in the first three seconds and hold it until the very last frame.
+            </p>
+
+            <div class="about-tags">
+              <div class="info-tag">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Location:</span> Remote / Worldwide
+              </div>
+              <div class="info-tag">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>Experience:</span> 2+ Years
+              </div>
+              <div class="info-tag">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <span>Focus:</span> Branding, Reels &amp; Motion
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. MY SKILLS SECTION
+         ====================================================================== -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">My Skills</span>
+          <h2 class="section-title">Tools &amp; <span class="gradient-text">Creative Stack</span></h2>
+          <p class="section-subtitle">Industry-standard software paired with a strong eye for typography, color, pacing, and motion.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Graphic Design Column -->
+          <div class="glass-card skill-category-card reveal">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon violet">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </div>
+              <div>
+                <h3>Graphic Design</h3>
+                <p>Brand identity, social creatives &amp; visual layouts</p>
+              </div>
+            </div>
+
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span>Adobe Photoshop</span>
+                  <span class="skill-percent">94%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill violet" data-width="94"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span>Adobe Illustrator</span>
+                  <span class="skill-percent">90%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill violet" data-width="90"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span>Figma (UI &amp; Social Systems)</span>
+                  <span class="skill-percent">86%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill violet" data-width="86"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span>Brand Identity &amp; Typography</span>
+                  <span class="skill-percent">92%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill violet" data-width="92"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Editing & Motion Column -->
+          <div class="glass-card skill-category-card reveal">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon coral">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                  <line x1="7" y1="2" x2="7" y2="22"></line>
+                  <line x1="17" y1="2" x2="17" y2="22"></line>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                </svg>
+              </div>
+              <div>
+                <h3>Video Editing &amp; Motion</h3>
+                <p>Retention pacing, VFX, motion &amp; color grading</p>
+              </div>
+            </div>
+
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span>Adobe Premiere Pro</span>
+                  <span class="skill-percent">95%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill coral" data-width="95"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span>Adobe After Effects</span>
+                  <span class="skill-percent">89%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill coral" data-width="89"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span>DaVinci Resolve &amp; Color Grading</span>
+                  <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill coral" data-width="85"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span>Motion Graphics &amp; Sound Design</span>
+                  <span class="skill-percent">91%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill coral" data-width="91"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. MY WORK SECTION (FILTERABLE PORTFOLIO + MODAL)
+         ====================================================================== -->
+    <section id="work">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Selected Work</span>
+          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">Click any project to inspect the full breakdown, deliverables, and creative approach.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="design" role="tab" aria-selected="false">Graphic Design</button>
+          <button class="filter-btn" data-filter="video" role="tab" aria-selected="false">Video Editing</button>
+          <button class="filter-btn" data-filter="motion" role="tab" aria-selected="false">Motion Graphics</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <!-- Project cards are rendered cleanly via JS for easy customization & modal syncing -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. MY QUIRKS SECTION
+         ====================================================================== -->
+    <section id="quirks">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">My Quirks</span>
+          <h2 class="section-title">The Creative <span class="gradient-text">Habits</span> Behind the Work</h2>
+          <p class="section-subtitle">Every designer and editor has a few obsessions—here are the four that fuel my daily workflow.</p>
+        </div>
+
+        <div class="quirks-bento">
+          <article class="glass-card quirk-card span-7 reveal">
+            <span class="quirk-number">01</span>
+            <div class="quirk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="22" y1="12" x2="18" y2="12"></line>
+                <line x1="6" y1="12" x2="2" y2="12"></line>
+                <line x1="12" y1="6" x2="12" y2="2"></line>
+                <line x1="12" y1="22" x2="12" y2="18"></line>
+              </svg>
+            </div>
+            <div>
+              <h3>Frame-Perfect Obsession</h3>
+              <p>If an audio beat hits two frames late or a headline sits 2px off the grid, I will notice immediately—and I won't export until it feels effortlessly locked in.</p>
+            </div>
+          </article>
+
+          <article class="glass-card quirk-card span-5 reveal">
+            <span class="quirk-number">02</span>
+            <div class="quirk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="3"></circle>
+                <circle cx="6" cy="18" r="3"></circle>
+                <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <div>
+              <h3>Match-Cut Addict</h3>
+              <p>I mentally storyboard smooth transitions everywhere I go. Turning two unrelated shots into one seamless visual flow is my favorite creative superpower.</p>
+            </div>
+          </article>
+
+          <article class="glass-card quirk-card span-5 reveal">
+            <span class="quirk-number">03</span>
+            <div class="quirk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 7 4 4 20 4 20 7"></polyline>
+                <line x1="9" y1="20" x2="15" y2="20"></line>
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+              </svg>
+            </div>
+            <div>
+              <h3>Certified Font Collector</h3>
+              <p>I have hundreds of curated typefaces organized by mood, era, and weight. Picking the right font pairing can elevate a design before a single color is added.</p>
+            </div>
+          </article>
+
+          <article class="glass-card quirk-card span-7 reveal">
+            <span class="quirk-number">04</span>
+            <div class="quirk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+            </div>
+            <div>
+              <h3>Late-Night Render Fuel</h3>
+              <p>Some of my sharpest color grades and motion ideas strike after midnight—paired with lo-fi synth playlists, dark mode monitors, and a strong mug of coffee.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CLIENT REVIEWS SECTION
+         ====================================================================== -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Client Reviews</span>
+          <h2 class="section-title">Trusted by <span class="gradient-text">Creators &amp; Brands</span></h2>
+          <p class="section-subtitle">Real feedback from clients who partnered with me on branding, edits, and motion campaigns.</p>
+        </div>
+
+        <div class="reviews-wrapper reveal">
+          <div class="reviews-viewport">
+            <div class="reviews-track" id="reviewsTrack">
+              <!-- Slide 1 -->
+              <div class="review-slide">
+                <div class="glass-card review-card">
+                  <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <p class="review-quote">
+                    "Eshan completely transformed our YouTube channel. His pacing, sound design, and custom thumbnails boosted our average view duration by 38% within the first month. Super reliable and easy to work with."
+                  </p>
+                  <div class="review-author">
+                    <div class="author-avatar">AR</div>
+                    <div class="author-info">
+                      <strong>Aarav Roy</strong>
+                      <span>Tech YouTuber &amp; Content Creator</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="review-slide">
+                <div class="glass-card review-card">
+                  <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <p class="review-quote">
+                    "We hired Eshan for a full brand refresh and launch promo reel. He nailed the visual identity on the very first concept and delivered crisp social assets ahead of schedule. Highly recommended!"
+                  </p>
+                  <div class="review-author">
+                    <div class="author-avatar">SM</div>
+                    <div class="author-info">
+                      <strong>Sofia Martinez</strong>
+                      <span>Founder, Velora Skincare</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="review-slide">
+                <div class="glass-card review-card">
+                  <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <p class="review-quote">
+                    "Finding someone who excels at both graphic design and After Effects motion graphics is rare. Eshan's kinetic typography reels gave our product launch the exact premium studio energy we wanted."
+                  </p>
+                  <div class="review-author">
+                    <div class="author-avatar">DK</div>
+                    <div class="author-info">
+                      <strong>Daniel Kim</strong>
+                      <span>Marketing Lead, PulseWave Audio</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 4 -->
+              <div class="review-slide">
+                <div class="glass-card review-card">
+                  <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <p class="review-quote">
+                    "Clear communication, zero fluff, and an obsessive eye for detail. Eshan turned hours of raw event footage into a cinematic 90-second highlight film that our entire team still replays."
+                  </p>
+                  <div class="review-author">
+                    <div class="author-avatar">NS</div>
+                    <div class="author-info">
+                      <strong>Nadia Sen</strong>
+                      <span>Creative Producer, Nova Events</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="prevReview" aria-label="Previous Review">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div class="carousel-dots" id="reviewDots" role="tablist" aria-label="Review slides"></div>
+            <button class="carousel-btn" id="nextReview" aria-label="Next Review">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. FAQ SECTION (INTERACTIVE ACCORDION)
+         ====================================================================== -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">FAQ</span>
+          <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+          <p class="section-subtitle">Quick answers about turnaround times, revisions, pricing, and file delivery.</p>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="glass-card faq-item active">
+            <button class="faq-trigger" aria-expanded="true">
+              <span>What is your typical turnaround time?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel" style="max-height: 220px;">
+              <div class="faq-panel-inner">
+                Short-form reels, thumbnails, and social graphics are typically delivered within 24–48 hours. Longer YouTube videos take 3–5 days, while complete brand identity systems take 1–2 weeks depending on scope.
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>How does your revision policy work?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Every project includes up to 2–3 structured rounds of revisions so we can fine-tune pacing, colors, typography, or transitions until you're 100% thrilled with the final result.
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>How do you structure your pricing?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                I offer transparent per-project quotes for one-off designs and edits, as well as discounted monthly retainers for creators and brands needing consistent weekly content.
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Which file formats will I receive upon completion?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                For graphic design, you receive print-ready and web-optimized files (PNG, JPG, PDF, SVG) plus source files (PSD, AI, Figma) on request. For video, exports are delivered in crisp 1080p or 4K MP4/MOV tailored to your platform's aspect ratio.
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>How can I book a project with you?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Simply fill out the contact form below with a quick overview of your project, timeline, and references. I'll reply within 24 hours to align on goals and kick things off.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. CONTACT SECTION
+         ====================================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Contact</span>
+          <h2 class="section-title">Let's Build Something <span class="gradient-text">Unforgettable</span></h2>
+          <p class="section-subtitle">Have a brand to design or footage ready to come alive? Drop a message and let's collaborate.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Contact Info -->
+          <div class="glass-card contact-info-card reveal">
+            <div>
+              <div class="status-pill" style="margin-bottom: 18px;">
+                <span class="status-dot"></span>
+                Open for New Projects
+              </div>
+              <h3>Direct Channels</h3>
+              <p>Prefer email or want to check out more visual experiments? Reach out directly anytime.</p>
+            </div>
+
+            <div class="contact-methods">
+              <div class="contact-method">
+                <div class="contact-method-left">
+                  <div class="method-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </div>
+                  <div class="method-text">
+                    <span>Email</span>
+                    <strong id="emailText">eshan.ghosh@example.com</strong>
+                  </div>
+                </div>
+                <button class="copy-btn" id="copyEmailBtn" type="button">Copy</button>
+              </div>
+
+              <div class="contact-method">
+                <div class="contact-method-left">
+                  <div class="method-icon" style="background: rgba(249, 115, 22, 0.16); color: var(--accent-coral-light);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </div>
+                  <div class="method-text">
+                    <span>Response Time</span>
+                    <strong>Within 24 Hours</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">Connect on Social</p>
+              <div class="social-row">
+                <!-- Replace # with your actual profile URLs -->
+                <a href="#contact" class="social-link" aria-label="Behance" title="Behance">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8.84 10.89c1.16-.54 1.76-1.45 1.76-2.74 0-2.16-1.6-3.15-4.14-3.15H1v14h5.72c2.88 0 4.68-1.38 4.68-4.08 0-1.95-.93-3.39-2.56-4.03zM3.8 7.3h2.25c1.08 0 1.8.4 1.8 1.38 0 .96-.66 1.44-1.74 1.44H3.8V7.3zm2.5 9.4H3.8v-3.5h2.54c1.24 0 2.02.52 2.02 1.76 0 1.28-.8 1.74-2.06 1.74zM15.1 6.2h5.4v1.5h-5.4V6.2zm2.73 2.55c-3.1 0-5.13 2.2-5.13 5.26 0 3.22 2.03 5.24 5.25 5.24 2.4 0 4.02-1.08 4.7-3.05h-2.53c-.33.76-1.1 1.15-2.08 1.15-1.54 0-2.46-.88-2.6-2.52h7.44c.06-.35.09-.75.09-1.13 0-2.96-1.9-4.95-5.14-4.95zm-2.34 4.18c.22-1.35 1.04-2.2 2.34-2.2 1.34 0 2.15.86 2.3 2.2h-4.64z"/>
+                  </svg>
+                </a>
+                <a href="#contact" class="social-link" aria-label="YouTube" title="YouTube">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+                  </svg>
+                </a>
+                <a href="#contact" class="social-link" aria-label="Instagram" title="Instagram">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+                <a href="#contact" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
+                    <circle cx="4" cy="4" r="2"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <div class="glass-card contact-form-card reveal">
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="nameInput">Your Name</label>
+                  <input type="text" id="nameInput" class="form-control" placeholder="e.g. Alex Carter" required />
+                  <span class="field-error" id="nameError"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="emailInput">Email Address</label>
+                  <input type="email" id="emailInput" class="form-control" placeholder="alex@company.com" required />
+                  <span class="field-error" id="emailError"></span>
+                </div>
+
+                <div class="form-group full">
+                  <label for="serviceInput">Service Needed</label>
+                  <select id="serviceInput" class="form-control" required>
+                    <option value="">Select a service...</option>
+                    <option value="Graphic Design & Branding">Graphic Design &amp; Branding</option>
+                    <option value="Video Editing (YouTube / Reels)">Video Editing (YouTube / Reels)</option>
+                    <option value="Motion Graphics & Kinetic Type">Motion Graphics &amp; Kinetic Type</option>
+                    <option value="Full Creative Package">Full Creative Package (Design + Video)</option>
+                  </select>
+                  <span class="field-error" id="serviceError"></span>
+                </div>
+
+                <div class="form-group full">
+                  <label for="messageInput">Project Details</label>
+                  <textarea id="messageInput" class="form-control" placeholder="Tell me about your project, goals, and ideal timeline..." required></textarea>
+                  <span class="field-error" id="messageError"></span>
+                </div>
+
+                <div class="form-group full">
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Send Message
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Eshan Ghosh. Crafted with precision &amp; rhythm.</p>
+      <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+        Back to Top
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PROJECT LIGHTBOX MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" aria-label="Close project preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-visual" id="modalVisual"></div>
+      <div class="modal-content">
+        <span class="project-tag" id="modalTag"></span>
+        <h3 id="modalTitle" style="font-size: 1.6rem; margin-bottom: 10px;"></h3>
+        <p id="modalDesc" style="color: var(--text-secondary); font-size: 0.98rem;"></p>
+
+        <div class="modal-meta">
+          <div class="modal-meta-item">
+            <span>Client</span>
+            <strong id="modalClient"></strong>
+          </div>
+          <div class="modal-meta-item">
+            <span>Role</span>
+            <strong id="modalRole"></strong>
+          </div>
+          <div class="modal-meta-item">
+            <span>Tools Used</span>
+            <strong id="modalTools"></strong>
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700;">Deliverables</span>
+          <div class="deliverables-list" id="modalDeliverables"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </span>
+    <span id="toastMessage">Message sent successfully!</span>
+  </div>
+
+  <!-- ========================================================================
+       INTERNAL JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. PORTFOLIO PROJECT DATA (Easy to customize with your own projects)
+         ---------------------------------------------------------------------- */
+      const projects = [
+        {
+          id: 1,
+          title: 'Vortex Audio Brand Identity',
+          category: 'design',
+          categoryLabel: 'Graphic Design',
+          tagClass: 'tag-design',
+          shortDesc: 'Complete visual identity, packaging system, and social launch kit for a modern studio headphone brand.',
+          fullDesc: 'Developed a bold, high-contrast brand language for Vortex Audio. The system spans a custom geometric wordmark, monochrome-and-violet packaging, typography hierarchy, and 20+ launch templates designed for instant shelf and feed recognition.',
+          client: 'Vortex Audio Labs',
+          role: 'Lead Brand Designer',
+          tools: 'Illustrator, Photoshop, Figma',
+          deliverables: ['Logo Suite', 'Brand Guidelines', 'Product Packaging', 'Social Media Kit'],
+          svg: `
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e1b4b"/>
+                  <stop offset="55%" stop-color="#4c1d95"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#g1)"/>
+              <circle cx="520" cy="80" r="140" fill="#7c3aed" opacity="0.28"/>
+              <circle cx="130" cy="340" r="120" fill="#f97316" opacity="0.22"/>
+              <rect x="70" y="72" width="230" height="256" rx="20" fill="#0d0d17" stroke="rgba(255,255,255,0.14)"/>
+              <circle cx="185" cy="180" r="56" fill="none" stroke="#a78bfa" stroke-width="10"/>
+              <circle cx="185" cy="180" r="26" fill="#f97316"/>
+              <text x="185" y="286" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700" letter-spacing="4">VORTEX</text>
+              <rect x="336" y="96" width="234" height="92" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
+              <rect x="360" y="122" width="110" height="12" rx="6" fill="#c4b5fd"/>
+              <rect x="360" y="146" width="170" height="8" rx="4" fill="rgba(255,255,255,0.28)"/>
+              <rect x="336" y="212" width="108" height="96" rx="16" fill="#7c3aed"/>
+              <rect x="462" y="212" width="108" height="96" rx="16" fill="#f97316"/>
+            </svg>
+          `
+        },
+        {
+          id: 2,
+          title: 'Apex Creators — High-Retention YouTube Edit',
+          category: 'video',
+          categoryLabel: 'Video Editing',
+          tagClass: 'tag-video',
+          shortDesc: 'Fast-paced 14-minute documentary edit featuring custom B-roll callouts, sound design, and color grading.',
+          fullDesc: 'Edited a flagship documentary episode engineered for maximum viewer retention. Combined rhythmic J/L cuts, custom animated data callouts, layered foley sound design, and a clean filmic DaVinci Resolve grade.',
+          client: 'Apex Tech Media',
+          role: 'Senior Video Editor',
+          tools: 'Premiere Pro, DaVinci Resolve',
+          deliverables: ['14-Min 4K Master', '3 Vertical Teaser Cuts', 'Custom SFX Mix', 'Color Grade'],
+          svg: `
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#18121e"/>
+                  <stop offset="50%" stop-color="#431407"/>
+                  <stop offset="100%" stop-color="#0f0f18"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#g2)"/>
+              <rect x="52" y="48" width="536" height="214" rx="18" fill="#0b0b12" stroke="rgba(255,255,255,0.12)"/>
+              <circle cx="320" cy="155" r="42" fill="#f97316" opacity="0.92"/>
+              <polygon points="310,136 342,155 310,174" fill="#ffffff"/>
+              <rect x="52" y="284" width="536" height="68" rx="14" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)"/>
+              <rect x="74" y="300" width="160" height="14" rx="5" fill="#7c3aed"/>
+              <rect x="246" y="300" width="190" height="14" rx="5" fill="#f97316"/>
+              <rect x="448" y="300" width="118" height="14" rx="5" fill="#38bdf8"/>
+              <rect x="74" y="324" width="492" height="12" rx="5" fill="rgba(167,139,250,0.45)"/>
+              <line x1="296" y1="280" x2="296" y2="356" stroke="#fb923c" stroke-width="3"/>
+            </svg>
+          `
+        },
+        {
+          id: 3,
+          title: 'Kinetic Launch Promo — Pulse App',
+          category: 'motion',
+          categoryLabel: 'Motion Graphics',
+          tagClass: 'tag-motion',
+          shortDesc: '60-second energetic kinetic typography and UI motion reel built in After Effects for a SaaS launch.',
+          fullDesc: 'Designed and animated a snappy product launch film combining bold kinetic typography, custom graph-editor easing, smooth UI screen mockups, and beat-synced transitions for paid social and Product Hunt.',
+          client: 'Pulse Productivity',
+          role: 'Motion Designer',
+          tools: 'After Effects, Illustrator',
+          deliverables: ['60s Hero Launch Video', '15s Ad Cutdowns', 'Animated Logo Sting'],
+          svg: `
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0c192c"/>
+                  <stop offset="55%" stop-color="#1e1b4b"/>
+                  <stop offset="100%" stop-color="#09090f"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#g3)"/>
+              <path d="M40 310 Q 190 90, 320 200 T 600 90" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="10 8" opacity="0.7"/>
+              <circle cx="190" cy="175" r="10" fill="#f97316"/>
+              <circle cx="320" cy="200" r="12" fill="#7c3aed"/>
+              <circle cx="465" cy="155" r="10" fill="#38bdf8"/>
+              <text x="320" y="180" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="56" font-weight="700" letter-spacing="-1">MOVE FAST.</text>
+              <text x="320" y="236" text-anchor="middle" fill="#a78bfa" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700" letter-spacing="6">KINETIC UI</text>
+              <rect x="210" y="274" width="220" height="36" rx="18" fill="rgba(124,58,237,0.3)" stroke="#a78bfa"/>
+              <text x="320" y="297" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">60 FPS • EASED KEYFRAMES</text>
+            </svg>
+          `
+        },
+        {
+          id: 4,
+          title: 'Neon Streetwear Campaign Posters',
+          category: 'design',
+          categoryLabel: 'Graphic Design',
+          tagClass: 'tag-design',
+          shortDesc: 'Editorial poster series and Instagram carousel visuals blending brutalist type with moody lighting.',
+          fullDesc: 'Created a 6-part visual campaign for an independent streetwear drop. Focused on aggressive editorial typography, halftone textures, and high-contrast duotone treatments that drove record pre-order clicks.',
+          client: 'Kuro Streetwear',
+          role: 'Graphic Designer',
+          tools: 'Photoshop, Illustrator',
+          deliverables: ['6 Print Posters (A2)', 'Instagram Carousel Pack', 'Story Motion Stills'],
+          svg: `
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+              <rect width="640" height="400" fill="#0f0f17"/>
+              <rect x="64" y="42" width="154" height="316" rx="14" fill="#1b1630" stroke="rgba(255,255,255,0.12)"/>
+              <rect x="243" y="42" width="154" height="316" rx="14" fill="#7c3aed"/>
+              <rect x="422" y="42" width="154" height="316" rx="14" fill="#181824" stroke="rgba(255,255,255,0.12)"/>
+              <circle cx="141" cy="160" r="44" fill="#f97316"/>
+              <text x="320" y="185" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700">DROP</text>
+              <text x="320" y="220" text-anchor="middle" fill="#0a0a0f" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700">04 // 26</text>
+              <rect x="448" y="88" width="102" height="140" rx="10" fill="rgba(249,115,22,0.22)" stroke="#fb923c"/>
+              <rect x="448" y="250" width="76" height="12" rx="6" fill="#f8fafc"/>
+              <rect x="448" y="274" width="102" height="8" rx="4" fill="rgba(255,255,255,0.35)"/>
+            </svg>
+          `
+        },
+        {
+          id: 5,
+          title: 'Viral Short-Form Reels Package',
+          category: 'video',
+          categoryLabel: 'Video Editing',
+          tagClass: 'tag-video',
+          shortDesc: '12 punchy vertical Reels & Shorts with dynamic captions, zoom hooks, and rhythmic audio cues.',
+          fullDesc: 'Produced a monthly batch of 9:16 short-form videos tailored for Instagram Reels and YouTube Shorts. Implemented 3-second visual hooks, custom animated subtitles, and tight pacing that doubled organic reach.',
+          client: 'FitPulse Coaching',
+          role: 'Short-Form Video Editor',
+          tools: 'Premiere Pro, After Effects',
+          deliverables: ['12 Vertical 9:16 Videos', 'Custom Caption Presets', 'Cover Thumbnails'],
+          svg: `
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#141422"/>
+                  <stop offset="100%" stop-color="#2b1228"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#g5)"/>
+              <rect x="128" y="54" width="118" height="292" rx="22" fill="#0d0d16" stroke="rgba(255,255,255,0.14)"/>
+              <rect x="261" y="34" width="118" height="332" rx="22" fill="#17142b" stroke="#f97316" stroke-width="2.5"/>
+              <rect x="394" y="54" width="118" height="292" rx="22" fill="#0d0d16" stroke="rgba(255,255,255,0.14)"/>
+              <rect x="280" y="252" width="80" height="26" rx="8" fill="#f97316"/>
+              <text x="320" y="269" text-anchor="middle" fill="#fff" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">HOOK 0:03</text>
+              <circle cx="320" cy="155" r="24" fill="rgba(124,58,237,0.85)"/>
+              <polygon points="314,144 332,155 314,166" fill="#fff"/>
+            </svg>
+          `
+        },
+        {
+          id: 6,
+          title: 'Broadcast Intro & Logo Animation Pack',
+          category: 'motion',
+          categoryLabel: 'Motion Graphics',
+          tagClass: 'tag-motion',
+          shortDesc: 'Modular stream intro, animated stinger transitions, and clean lower-thirds for a gaming podcast.',
+          fullDesc: 'Crafted a full motion graphics toolkit in After Effects with transparent ProRes/WebM exports. Included an energetic 8-second show intro, 3 swipe stingers, and customizable Mogrt lower-thirds.',
+          client: 'PixelCast Studio',
+          role: 'Motion Graphics Artist',
+          tools: 'After Effects, Premiere Pro',
+          deliverables: ['8s Show Intro', '3 Stinger Transitions', 'MOGRT Lower-Thirds', 'Looping Backdrop'],
+          svg: `
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0b1120"/>
+                  <stop offset="50%" stop-color="#2e1065"/>
+                  <stop offset="100%" stop-color="#1e1b4b"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#g6)"/>
+              <polygon points="320,76 418,132 418,244 320,300 222,244 222,132" fill="none" stroke="#a78bfa" stroke-width="4"/>
+              <polygon points="320,104 394,146 394,230 320,272 246,230 246,146" fill="rgba(124,58,237,0.28)" stroke="#f97316" stroke-width="2.5"/>
+              <text x="320" y="198" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="700" letter-spacing="3">PXL</text>
+              <rect x="190" y="324" width="260" height="28" rx="14" fill="rgba(255,255,255,0.08)"/>
+              <rect x="190" y="324" width="165" height="28" rx="14" fill="#7c3aed"/>
+            </svg>
+          `
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. RENDER PORTFOLIO GRID & FILTERING
+         ---------------------------------------------------------------------- */
+      const portfolioGrid = document.getElementById('portfolioGrid');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+
+      function renderProjects() {
+        portfolioGrid.innerHTML = projects.map((project) => `
+          <article class="glass-card project-card reveal visible" data-category="${project.category}" data-id="${project.id}" tabindex="0" role="button" aria-label="View details for ${project.title}">
+            <div class="project-thumb">
+              ${project.svg}
+              <div class="project-overlay">
+                <span class="view-pill">Inspect Project →</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag ${project.tagClass}">${project.categoryLabel}</span>
+              <h3>${project.title}</h3>
+              <p>${project.shortDesc}</p>
+            </div>
+          </article>
+        `).join('');
+
+        // Attach click & keyboard handlers to open modal
+        portfolioGrid.querySelectorAll('.project-card').forEach((card) => {
+          const openHandler = () => {
+            const id = Number(card.dataset.id);
+            const selected = projects.find((p) => p.id === id);
+            if (selected) openProjectModal(selected);
+          };
+          card.addEventListener('click', openHandler);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openHandler();
+            }
+          });
+        });
+      }
+
+      renderProjects();
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          const filter = btn.dataset.filter;
+          const cards = portfolioGrid.querySelectorAll('.project-card');
+          cards.forEach((card) => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. PROJECT LIGHTBOX MODAL
+         ---------------------------------------------------------------------- */
+      const projectModal = document.getElementById('projectModal');
+      const modalClose = document.getElementById('modalClose');
+      const modalVisual = document.getElementById('modalVisual');
+      const modalTag = document.getElementById('modalTag');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalClient = document.getElementById('modalClient');
+      const modalRole = document.getElementById('modalRole');
+      const modalTools = document.getElementById('modalTools');
+      const modalDeliverables = document.getElementById('modalDeliverables');
+
+      function openProjectModal(project) {
+        modalVisual.innerHTML = project.svg;
+        modalTag.className = `project-tag ${project.tagClass}`;
+        modalTag.textContent = project.categoryLabel;
+        modalTitle.textContent = project.title;
+        modalDesc.textContent = project.fullDesc;
+        modalClient.textContent = project.client;
+        modalRole.textContent = project.role;
+        modalTools.textContent = project.tools;
+        modalDeliverables.innerHTML = project.deliverables
+          .map((item) => `<span class="deliverable-chip">${item}</span>`)
+          .join('');
+
+        projectModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeProjectModal() {
+        projectModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      modalClose.addEventListener('click', closeProjectModal);
+      projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal) closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && projectModal.classList.contains('open')) {
+          closeProjectModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         4. STICKY NAV, ACTIVE LINK HIGHLIGHTING & MOBILE MENU
+         ---------------------------------------------------------------------- */
+      const navbar = document.getElementById('navbar');
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const desktopNavLinks = document.querySelectorAll('.nav-links .nav-link');
+      const mobileNavLinks = document.querySelectorAll('.mobile-drawer .nav-link');
+      const sections = document.querySelectorAll('main section[id]');
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 24);
+
+        let currentSection = 'hero';
+        const scrollPosition = window.scrollY + 140;
+        sections.forEach((sec) => {
+          if (scrollPosition >= sec.offsetTop) {
+            currentSection = sec.id;
+          }
+        });
+
+        desktopNavLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${currentSection}`);
+        });
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         5. SCROLL REVEAL & ANIMATED SKILL BARS (IntersectionObserver)
+         ---------------------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      const skillsSection = document.getElementById('skills');
+      const skillFills = document.querySelectorAll('.skill-fill');
+      let skillsAnimated = false;
+
+      const skillsObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !skillsAnimated) {
+            skillsAnimated = true;
+            skillFills.forEach((bar) => {
+              bar.style.width = `${bar.dataset.width}%`;
+            });
+          }
+        });
+      }, { threshold: 0.25 });
+
+      if (skillsSection) skillsObserver.observe(skillsSection);
+
+      /* ----------------------------------------------------------------------
+         6. CLIENT REVIEWS CAROUSEL
+         ---------------------------------------------------------------------- */
+      const reviewsTrack = document.getElementById('reviewsTrack');
+      const reviewSlides = document.querySelectorAll('.review-slide');
+      const reviewDotsContainer = document.getElementById('reviewDots');
+      const prevReviewBtn = document.getElementById('prevReview');
+      const nextReviewBtn = document.getElementById('nextReview');
+      let currentSlide = 0;
+
+      // Build dot indicators
+      reviewSlides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = `carousel-dot ${idx === 0 ? 'active' : ''}`;
+        dot.setAttribute('aria-label', `Go to review ${idx + 1}`);
+        dot.addEventListener('click', () => goToSlide(idx));
+        reviewDotsContainer.appendChild(dot);
+      });
+
+      const dots = reviewDotsContainer.querySelectorAll('.carousel-dot');
+
+      function goToSlide(index) {
+        currentSlide = (index + reviewSlides.length) % reviewSlides.length;
+        reviewsTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      }
+
+      prevReviewBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+      nextReviewBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      // Auto-advance carousel gently every 7 seconds
+      let reviewTimer = setInterval(() => goToSlide(currentSlide + 1), 7000);
+      reviewsTrack.addEventListener('mouseenter', () => clearInterval(reviewTimer));
+      reviewsTrack.addEventListener('mouseleave', () => {
+        reviewTimer = setInterval(() => goToSlide(currentSlide + 1), 7000);
+      });
+
+      /* ----------------------------------------------------------------------
+         7. FAQ ACCORDION
+         ---------------------------------------------------------------------- */
+      const faqItems = document.querySelectorAll('.faq-item');
+
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        const panel = item.querySelector('.faq-panel');
+
+        trigger.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+
+          // Close all others for a clean single-open accordion
+          faqItems.forEach((other) => {
+            other.classList.remove('active');
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+            other.querySelector('.faq-panel').style.maxHeight = null;
+          });
+
+          if (!isActive) {
+            item.classList.add('active');
+            trigger.setAttribute('aria-expanded', 'true');
+            panel.style.maxHeight = `${panel.scrollHeight}px`;
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         8. CONTACT FORM VALIDATION, COPY EMAIL & TOAST NOTIFICATION
+         ---------------------------------------------------------------------- */
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimeout;
+
+      function showToast(message) {
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toast.classList.remove('show'), 3800);
+      }
+
+      // Copy Email Button (iframe-safe fallback using execCommand)
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const emailText = document.getElementById('emailText');
+
+      copyEmailBtn.addEventListener('click', () => {
+        const textToCopy = emailText.textContent.trim();
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = textToCopy;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast('Email copied to clipboard!');
+        } catch (err) {
+          showToast('Email: ' + textToCopy);
+        }
+      });
+
+      // Contact Form Validation
+      const contactForm = document.getElementById('contactForm');
+      const nameInput = document.getElementById('nameInput');
+      const emailInput = document.getElementById('emailInput');
+      const serviceInput = document.getElementById('serviceInput');
+      const messageInput = document.getElementById('messageInput');
+
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const serviceError = document.getElementById('serviceError');
+      const messageError = document.getElementById('messageError');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        nameError.textContent = '';
+        emailError.textContent = '';
+        serviceError.textContent = '';
+        messageError.textContent = '';
+
+        if (nameInput.value.trim().length < 2) {
+          nameError.textContent = 'Please enter your name.';
+          valid = false;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(emailInput.value.trim())) {
+          emailError.textContent = 'Please enter a valid email address.';
+          valid = false;
+        }
+
+        if (!serviceInput.value) {
+          serviceError.textContent = 'Please select a service.';
+          valid = false;
+        }
+
+        if (messageInput.value.trim().length < 10) {
+          messageError.textContent = 'Please share a few details (at least 10 characters).';
+          valid = false;
+        }
+
+        if (valid) {
+          contactForm.reset();
+          showToast("Thanks! Your message has been sent to Eshan.");
+        }
+      });
+
+      // Back to Top Button
+      document.getElementById('backToTop').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
